@@ -1,7 +1,8 @@
 module.exports = {
   root: true,
   env: {
-    jest: true
+    jest: true,
+    browser: true
   },
   parser: 'babel-eslint',
   parserOptions: {

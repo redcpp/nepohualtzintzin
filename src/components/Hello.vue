@@ -4,7 +4,7 @@
       <small>Ábaco Maya</small>
     </h1>
     <abacus></abacus>
-    <div class="mt3">
+    <div class="mt3 cf">
       <h2 class="fl w-50">Vigesimal: {{ value | toBaseTwenty }}</h2>
       <h2 class="fl w-50">
         Decimal:
@@ -13,17 +13,20 @@
               @input="setNumber($event.target.value)">
       </h2>
     </div>
+    <challenge-mode></challenge-mode>
   </div>
 </template>
 
 <script>
 import { mapState, mapMutations } from 'vuex'
 import Abacus from './Abacus'
+import ChallengeMode from './ChallengeMode'
 
 export default {
   name: 'hello',
   components: {
-    Abacus
+    Abacus,
+    ChallengeMode
   },
   computed: mapState({
     value (state) {

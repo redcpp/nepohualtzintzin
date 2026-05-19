@@ -1,16 +1,19 @@
 <template>
   <div id="app">
     <hello></hello>
+    <onboarding-modal></onboarding-modal>
   </div>
 </template>
 
 <script>
 import Hello from './components/Hello'
+import OnboardingModal from './components/OnboardingModal'
 
 export default {
   name: 'app',
   components: {
-    Hello
+    Hello,
+    OnboardingModal
   }
 }
 </script>

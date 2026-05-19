@@ -1,5 +1,7 @@
 <template>
-  <div class="abacus w-90">
+  <div class="abacus w-90"
+       role="grid"
+       aria-label="Mayan abacus, 10 columns of vigesimal positional notation">
     <div v-for="col in cols" class="stick w-10 top">
       <span v-for="row in topRows">
         <item :bar="top" :row="row" :col="col">5</item>

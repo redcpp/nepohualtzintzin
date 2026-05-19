@@ -81,11 +81,17 @@ This project merges **cultural preservation** with **frontend engineering**. The
 
 ## Roadmap
 
-- [ ] Bilingual ES/EN onboarding modal explaining how to read the abacus
-- [ ] Random-number challenge mode (generate a number, user must compose it)
-- [ ] Keyboard navigation and ARIA labels for accessibility
-- [ ] Vite + Vue 3 modernization branch (preserve `model.js` intact)
-- [ ] Self-host Tachyons / remove unpkg CDN dependency
+- [x] Bilingual ES/EN onboarding modal explaining how to read the abacus
+- [x] Random-number challenge mode (generate a number, user must compose it)
+- [x] Keyboard navigation and ARIA labels for accessibility
+- [x] Vite + Vue 3 modernization branch (preserve `model.js` intact) — see [`modernized`](https://github.com/redcpp/nepohualtzintzin/tree/modernized)
+- [x] Self-host Tachyons / remove unpkg CDN dependency
+
+### Next
+
+- [ ] Port Jest tests to Vitest on the `modernized` branch
+- [ ] Arrow-key navigation across the bead grid (Tab works today)
+- [ ] Touch-gesture support for mobile (currently click-only)
 
 ## References
 

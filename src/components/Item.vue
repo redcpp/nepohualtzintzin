@@ -1,5 +1,11 @@
 <template>
   <button @click="toogle"
+          @keydown.enter.prevent="toogle"
+          @keydown.space.prevent="toogle"
+          tabindex="0"
+          role="button"
+          :aria-pressed="active ? 'true' : 'false'"
+          :aria-label="ariaLabel"
           class="item "
           :class="{ active: active }"
           :style="{ zIndex: !active ? row : 10-row }">
@@ -13,12 +19,19 @@ import { mapMutations, mapState } from 'vuex'
 export default {
   name: 'item',
   props: ['row', 'col', 'bar'],
-  computed: mapState({
-    active (state) {
-      let active = state.abacus[this.bar][this.row - 1][this.col - 1]
-      return (this.bar !== 'bottom' && active) || (this.bar === 'bottom' && !active)
+  computed: {
+    ...mapState({
+      active (state) {
+        let active = state.abacus[this.bar][this.row - 1][this.col - 1]
+        return (this.bar !== 'bottom' && active) || (this.bar === 'bottom' && !active)
+      }
+    }),
+    ariaLabel () {
+      let section = this.bar === 'top' ? 'top section' : 'bottom section'
+      let state = this.active ? 'active' : 'inactive'
+      return 'Bead at column ' + this.col + ', row ' + this.row + ', ' + section + ', ' + state
     }
-  }),
+  },
   methods: {
     toogle () {
       this.toogleRowCol({
@@ -56,6 +69,11 @@ export default {
 
 .item.active {
   transform: rotateX(180deg);
+}
+
+.item:focus-visible {
+  outline: 2px solid #0066ff;
+  outline-offset: 2px;
 }
 
 .corn-icon {
