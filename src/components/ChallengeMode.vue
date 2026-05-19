@@ -1,53 +1,48 @@
 <template>
-  <div class="challenge-mode mt4 pa3 ba b--light-gray br3"
-       :class="{ 'bg-washed-green b--green': isCorrect }">
-    <!-- Idle state: just a button to start -->
-    <div v-if="target === null" class="tc">
-      <button class="pa3 br2 bn white pointer f5 fw6 challenge-btn"
-              @click="startChallenge">
-        {{ t.start }}
+  <div class="challenge-mode" :class="{ 'is-correct': isCorrect, 'is-active': target !== null }">
+    <!-- Idle state -->
+    <div v-if="target === null" class="challenge-idle">
+      <button class="challenge-start" type="button" @click="startChallenge">
+        <svg class="challenge-start__glyph" viewBox="0 0 22 14" aria-hidden="true">
+          <!-- Maya numeral: bar (5) with two dots (2) — reads as "7" -->
+          <circle cx="6" cy="3" r="1.6" fill="currentColor"/>
+          <circle cx="16" cy="3" r="1.6" fill="currentColor"/>
+          <rect x="3" y="9" width="16" height="2.4" rx="0.4" fill="currentColor"/>
+        </svg>
+        <span class="challenge-start__label">{{ t.start }}</span>
       </button>
     </div>
 
     <!-- Active challenge -->
-    <div v-else>
-      <div class="flex justify-between items-center">
-        <h3 class="ma0 dark-gray">
-          {{ t.compose }}
-          <span class="f2 fw7" :class="isCorrect ? 'green' : 'dark-pink'">
-            {{ target }}
-          </span>
-        </h3>
-        <button class="bg-transparent bn pointer f4 dark-gray close-btn"
-                :title="t.stop"
-                @click="reset">
-          ×
-        </button>
-      </div>
+    <div v-else class="challenge-panel">
+      <p class="challenge-prompt">{{ t.compose }}</p>
+      <p class="challenge-target" :class="{ 'is-correct': isCorrect }">{{ target }}</p>
 
       <!-- Success state -->
-      <div v-if="isCorrect" class="mt3 tc">
-        <p class="f3 fw6 green ma0">{{ t.correct }}</p>
-        <div class="mt3">
-          <button class="pa2 mr2 br2 bn white pointer fw6 next-btn"
-                  @click="nextChallenge">
-            {{ t.next }}
-          </button>
-          <button class="pa2 br2 ba b--mid-gray bg-white pointer fw6 dark-gray"
-                  @click="reset">
-            {{ t.stop }}
-          </button>
+      <div v-if="isCorrect" class="challenge-feedback challenge-feedback--success">
+        <p class="challenge-correct">{{ t.correct }}</p>
+        <div class="challenge-actions">
+          <button class="challenge-link" type="button" @click="nextChallenge">{{ t.next }}</button>
+          <span class="challenge-link__sep">·</span>
+          <button class="challenge-link" type="button" @click="reset">{{ t.stop }}</button>
         </div>
       </div>
 
-      <!-- Feedback while composing -->
-      <div v-else class="mt3 tc">
-        <p class="ma0 mid-gray">
-          {{ t.current }}: <span class="fw6 dark-gray">{{ current }}</span>
+      <!-- Composing feedback -->
+      <div v-else class="challenge-feedback">
+        <p class="challenge-current">
+          <span class="challenge-current__label">{{ t.current }}</span>
+          <span class="challenge-current__value">{{ current }}</span>
         </p>
-        <p class="ma0 mt2" :class="diffColorClass">
-          {{ diffLabel }}: <span class="fw6">{{ diff }}</span>
+        <p class="challenge-diff" :class="diffSeverityClass">
+          <span class="challenge-diff__label">{{ diffLabel }}</span>
+          <span class="challenge-diff__value">{{ diff }}</span>
         </p>
+        <div class="challenge-actions">
+          <button class="challenge-link" type="button" @click="nextChallenge">{{ t.next }}</button>
+          <span class="challenge-link__sep">·</span>
+          <button class="challenge-link" type="button" @click="reset">{{ t.stop }}</button>
+        </div>
       </div>
     </div>
   </div>
@@ -58,23 +53,23 @@ import { mapState } from 'vuex'
 
 const STRINGS = {
   es: {
-    start: '🎯 Modo reto',
-    compose: 'Compón este número:',
+    start: 'Modo reto',
+    compose: 'Componga este número',
     current: 'Actual',
-    higher: 'Te faltan',
-    lower: 'Te sobran',
-    correct: '🎉 ¡Correcto!',
-    next: 'Siguiente',
-    stop: 'Detener'
+    higher: 'Faltan',
+    lower: 'Sobran',
+    correct: '✓ Correcto',
+    next: 'Nuevo número',
+    stop: 'Cerrar'
   },
   en: {
-    start: '🎯 Challenge mode',
-    compose: 'Compose this number:',
+    start: 'Challenge mode',
+    compose: 'Compose this number',
     current: 'Current',
     higher: 'Missing',
     lower: 'Excess',
-    correct: '🎉 Correct!',
-    next: 'Next',
+    correct: '✓ Correct',
+    next: 'New number',
     stop: 'Stop'
   }
 }
@@ -105,10 +100,10 @@ export default {
     diffLabel () {
       return this.current < this.target ? this.t.higher : this.t.lower
     },
-    diffColorClass () {
-      if (this.diff === 0) return 'green'
-      if (this.diff <= 20) return 'gold'
-      return 'dark-pink'
+    diffSeverityClass () {
+      if (this.diff === 0) return 'diff--zero'
+      if (this.diff <= 20) return 'diff--near'
+      return 'diff--far'
     }
   },
   methods: {
@@ -119,7 +114,6 @@ export default {
       this.target = this.randomNumber()
     },
     nextChallenge () {
-      // pick a new number, avoid same one twice in a row
       let n = this.randomNumber()
       while (n === this.target) n = this.randomNumber()
       this.target = n
@@ -140,25 +134,200 @@ export default {
 
 <style scoped>
 .challenge-mode {
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  max-width: 560px;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1rem;
+  transition: opacity 220ms ease;
 }
 
-.challenge-btn,
-.next-btn {
-  background-color: #DA0A5B;
+/* ---------- Idle: the start button ---------- */
+.challenge-idle {
+  display: flex;
+  justify-content: center;
 }
 
-.challenge-btn:hover,
-.next-btn:hover {
-  background-color: #b00849;
-}
-
-.close-btn {
+.challenge-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--cinabrio);
+  color: var(--amate);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: 'Cinzel', 'Cinzel Decorative', serif;
+  font-variant: small-caps;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
   line-height: 1;
-  width: 2rem;
-  height: 2rem;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 6px 14px -8px rgba(122, 24, 23, 0.5);
+  transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.challenge-start:hover,
+.challenge-start:focus-visible {
+  background: var(--cinabrio-deep);
+  outline: none;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1), 0 10px 18px -8px rgba(122, 24, 23, 0.6);
+}
+
+.challenge-start:active {
+  transform: translateY(0);
+}
+
+.challenge-start__glyph {
+  width: 22px;
+  height: 14px;
+  color: var(--amate);
+  opacity: 0.95;
+  flex-shrink: 0;
+}
+
+.challenge-start__label {
+  display: inline-block;
+}
+
+/* ---------- Active panel ---------- */
+.challenge-panel {
+  border: 1px solid var(--ink-trace);
+  background: var(--amate-warm);
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+  border-radius: 2px;
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.challenge-mode.is-correct .challenge-panel {
+  border-color: var(--jade);
+  box-shadow: 0 0 0 1px var(--jade) inset, 0 0 24px -8px var(--jade);
+}
+
+.challenge-prompt {
+  font-family: 'Cinzel', serif;
+  font-variant: small-caps;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: var(--obsidiana-soft);
+  margin: 0 0 0.6rem;
+}
+
+.challenge-target {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2.4rem, 6vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cinabrio);
+  margin: 0;
+  letter-spacing: 0.02em;
+  transition: color 240ms ease;
+}
+
+.challenge-target.is-correct {
+  color: var(--jade-deep);
+}
+
+/* ---------- Feedback ---------- */
+.challenge-feedback {
+  margin-top: 1.2rem;
+}
+
+.challenge-current,
+.challenge-diff {
+  margin: 0.35rem 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1rem;
+  color: var(--obsidiana-soft);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.challenge-current {
+  display: flex;
+  justify-content: center;
+}
+
+.challenge-diff {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.challenge-current__label,
+.challenge-diff__label {
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.challenge-current__value,
+.challenge-diff__value {
+  font-family: 'DM Mono', monospace;
+  font-size: 1.1rem;
+  font-style: normal;
+  color: var(--obsidiana);
+}
+
+.diff--zero .challenge-diff__value { color: var(--jade-deep); }
+.diff--near .challenge-diff__value,
+.diff--near .challenge-diff__label { color: var(--maíz-deep); }
+.diff--far .challenge-diff__value,
+.diff--far .challenge-diff__label { color: var(--obsidiana-soft); }
+
+/* ---------- Success message ---------- */
+.challenge-feedback--success {
+  margin-top: 1.1rem;
+}
+
+.challenge-correct {
+  display: inline-block;
+  margin: 0.4rem 0 0.9rem;
+  padding: 0.45rem 1.1rem;
+  background: var(--jade);
+  color: var(--amate);
+  font-family: 'Cinzel', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  border-radius: 2px;
+  box-shadow: 0 0 16px -6px var(--jade);
+}
+
+/* ---------- Link-style actions ---------- */
+.challenge-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.challenge-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--cinabrio);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 180ms ease;
+}
+
+.challenge-link:hover,
+.challenge-link:focus-visible {
+  color: var(--cinabrio-deep);
+  outline: none;
+}
+
+.challenge-link__sep {
+  color: var(--ink-trace);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  line-height: 1;
 }
 </style>
