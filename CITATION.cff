@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you reference this project in academic or educational work, please cite it as below."
+title: "Nepohualtzintzin — Interactive Mayan Abacus"
+abstract: >-
+  An interactive web recreation of the Nepohualtzintzin, the pre-Hispanic
+  Mesoamerican base-20 abacus. Built with Vue 2 + Vuex; preserves the
+  cultural mathematics of Mayan and Aztec calculation in an open, playable
+  format.
+type: software
+authors:
+  - family-names: "Anaya Mancilla"
+    given-names: "Diego Said"
+    alias: redcpp
+repository-code: "https://github.com/redcpp/nepohualtzintzin"
+url: "https://redcpp.github.io/nepohualtzintzin/"
+license: MIT
+keywords:
+  - nepohualtzintzin
+  - mayan-abacus
+  - mesoamerican-mathematics
+  - vigesimal
+  - base-20
+  - educational-software
+  - vue
