@@ -1,39 +1,38 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
-
-Vue.use(Vuex)
-
+import { defineStore } from 'pinia'
 import Nepohualtzintzin from '../model'
 
-let model = Nepohualtzintzin()
+// Single shared instance of the underlying domain model. Kept module-scoped
+// so the Pinia store is a thin reactive shell around the original logic.
+const model = Nepohualtzintzin()
 
-export default new Vuex.Store({
-  state: {
-    abacus: getAbacusNewState(),
-    cols: model.getCols()
-  },
-  getters: {
-    number: (state, getters) => model.getValue(),
-    valueAt: (state, getters, { bar, col, row }) => {
-      return model.getStateAt({bar, row, col})
-    }
-  },
-  mutations: {
-    toogleRowCol (state, { col, row, bar }) {
-      model.toogleAt({bar, row, col})
-      state.abacus = getAbacusNewState()
-    },
-    setAbacusNumber (state, {number}) {
-      model.setValue(number)
-      state.abacus = getAbacusNewState()
-    }
-  }
-})
-
-function getAbacusNewState () {
+function snapshot () {
   return {
     top: model._getTopMatrix(),
     bottom: model._getBottomMatrix(),
     value: model.getValue()
   }
 }
+
+export const useAbacusStore = defineStore('abacus', {
+  state: () => ({
+    abacus: snapshot(),
+    cols: model.getCols()
+  }),
+  getters: {
+    number: (state) => state.abacus.value,
+    value: (state) => state.abacus.value
+  },
+  actions: {
+    toogleRowCol ({ col, row, bar }) {
+      model.toogleAt({ bar, row, col })
+      this.abacus = snapshot()
+    },
+    setAbacusNumber ({ number }) {
+      model.setValue(Number(number) || 0)
+      this.abacus = snapshot()
+    },
+    valueAt ({ bar, row, col }) {
+      return model.getStateAt({ bar, row, col })
+    }
+  }
+})

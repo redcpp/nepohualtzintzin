@@ -1,38 +1,39 @@
 <template>
   <div class="abacus w-90">
-    <div v-for="col in cols" class="stick w-10 top">
-      <span v-for="row in topRows">
-        <item :bar="top" :row="row" :col="col">5</item>
+    <div v-for="col in cols" :key="'t' + col" class="stick w-10 top">
+      <span v-for="row in topRows" :key="'tr' + row">
+        <Item :bar="top" :row="row" :col="col">5</Item>
       </span>
     </div>
-    <div v-for="col in cols" class="stick w-10 bottom">
-      <span v-for="row in bottomRows">
-        <item :bar="bottom" :row="row" :col="col">1</item>
+    <div v-for="col in cols" :key="'b' + col" class="stick w-10 bottom">
+      <span v-for="row in bottomRows" :key="'br' + row">
+        <Item :bar="bottom" :row="row" :col="col">1</Item>
       </span>
     </div>
   </div>
 </template>
 
 <script>
-import { mapState } from 'vuex'
-import Item from './Item'
+import { mapState } from 'pinia'
+import { useAbacusStore } from '../stores/abacus'
+import Item from './Item.vue'
 
 export default {
-  name: 'abacus',
-  components: {
-    Item
-  },
+  name: 'Abacus',
+  components: { Item },
   data () {
     return {
       top: 'top',
       bottom: 'bottom'
     }
   },
-  computed: mapState({
-    cols: state => state.cols,
-    topRows: state => state.abacus.top.length,
-    bottomRows: state => state.abacus.bottom.length
-  })
+  computed: {
+    ...mapState(useAbacusStore, {
+      cols: (store) => store.cols,
+      topRows: (store) => store.abacus.top.length,
+      bottomRows: (store) => store.abacus.bottom.length
+    })
+  }
 }
 </script>
 
@@ -68,5 +69,4 @@ export default {
 .stick.bottom:nth-child(20) {
   box-shadow: none;
 }
-
 </style>

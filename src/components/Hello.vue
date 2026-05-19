@@ -3,9 +3,9 @@
     <h1>Nepohualtzintzin<br>
       <small>Ábaco Maya</small>
     </h1>
-    <abacus></abacus>
+    <Abacus />
     <div class="mt3">
-      <h2 class="fl w-50">Vigesimal: {{ value | toBaseTwenty }}</h2>
+      <h2 class="fl w-50">Vigesimal: {{ toBaseTwenty(value) }}</h2>
       <h2 class="fl w-50">
         Decimal:
         <input type="text"
@@ -17,33 +17,25 @@
 </template>
 
 <script>
-import { mapState, mapMutations } from 'vuex'
-import Abacus from './Abacus'
+import { mapState, mapActions } from 'pinia'
+import { useAbacusStore } from '../stores/abacus'
+import Abacus from './Abacus.vue'
 
 export default {
-  name: 'hello',
-  components: {
-    Abacus
-  },
-  computed: mapState({
-    value (state) {
-      return state.abacus.value
-    }
-  }),
-  filters: {
-    toBaseTwenty (n) {
-      return n.toString(20).toUpperCase()
-    }
+  name: 'Hello',
+  components: { Abacus },
+  computed: {
+    ...mapState(useAbacusStore, ['value'])
   },
   methods: {
+    ...mapActions(useAbacusStore, ['setAbacusNumber']),
     setNumber (number) {
-      this.setAbacusNumber({
-        number: number
-      })
+      this.setAbacusNumber({ number })
     },
-    ...mapMutations([
-      'setAbacusNumber'
-    ])
+    // Vue 3 removed template filters, so we expose the formatter as a method.
+    toBaseTwenty (n) {
+      return Number(n).toString(20).toUpperCase()
+    }
   }
 }
 </script>
@@ -64,7 +56,7 @@ input {
   -moz-osx-font-smoothing: grayscale;
   font-weight: bold;
   color: #131A32;
-  
+
   border: none;
   outline: none;
   width: 200px;

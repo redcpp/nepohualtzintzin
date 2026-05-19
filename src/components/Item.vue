@@ -1,35 +1,40 @@
 <template>
   <button @click="toogle"
-          class="item "
+          class="item"
           :class="{ active: active }"
-          :style="{ zIndex: !active ? row : 10-row }">
-    <img src="../assets/conr2.svg" class="corn-icon">
+          :style="{ zIndex: !active ? row : 10 - row }">
+    <img src="../assets/conr2.svg" class="corn-icon" alt="bead">
   </button>
 </template>
 
 <script>
-import { mapMutations, mapState } from 'vuex'
+import { mapState, mapActions } from 'pinia'
+import { useAbacusStore } from '../stores/abacus'
 
 export default {
-  name: 'item',
-  props: ['row', 'col', 'bar'],
-  computed: mapState({
-    active (state) {
-      let active = state.abacus[this.bar][this.row - 1][this.col - 1]
-      return (this.bar !== 'bottom' && active) || (this.bar === 'bottom' && !active)
-    }
-  }),
+  name: 'Item',
+  props: {
+    row: { type: Number, required: true },
+    col: { type: Number, required: true },
+    bar: { type: String, required: true }
+  },
+  computed: {
+    ...mapState(useAbacusStore, {
+      active (store) {
+        const cell = store.abacus[this.bar][this.row - 1][this.col - 1]
+        return (this.bar !== 'bottom' && cell) || (this.bar === 'bottom' && !cell)
+      }
+    })
+  },
   methods: {
+    ...mapActions(useAbacusStore, ['toogleRowCol']),
     toogle () {
       this.toogleRowCol({
         col: this.col - 1,
         row: this.row - 1,
         bar: this.bar
       })
-    },
-    ...mapMutations([
-      'toogleRowCol'
-    ])
+    }
   }
 }
 </script>
@@ -46,7 +51,7 @@ export default {
   border-radius: 3px;
   margin-top: -30px;
   outline: none;
-  
+
   -webkit-transition: -webkit-transform 150ms;
   transition: transform 150ms;
   transform-origin: 0% 70%;
