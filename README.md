@@ -79,20 +79,6 @@ yarn test
 
 This project merges **cultural preservation** with **frontend engineering**. The Nepohualtzintzin is a testament to the sophisticated mathematical heritage of Mesoamerica; rebuilding it with modern web tools is a way to honor that legacy while demonstrating reactive state management, algorithmic logic, and thoughtful UI animation.
 
-## Roadmap
-
-- [x] Bilingual ES/EN onboarding modal explaining how to read the abacus
-- [x] Random-number challenge mode (generate a number, user must compose it)
-- [x] Keyboard navigation and ARIA labels for accessibility
-- [x] Vite + Vue 3 modernization branch (preserve `model.js` intact) — see [`modernized`](https://github.com/redcpp/nepohualtzintzin/tree/modernized)
-- [x] Self-host Tachyons / remove unpkg CDN dependency
-
-### Next
-
-- [ ] Port Jest tests to Vitest on the `modernized` branch
-- [ ] Arrow-key navigation across the bead grid (Tab works today)
-- [ ] Touch-gesture support for mobile (currently click-only)
-
 ## References
 
 - David Esparza Hidalgo — *Computo azteca* (1976), the canonical source on the Nepohualtzintzin reconstruction.
