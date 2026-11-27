@@ -1,0 +1,21 @@
+/* TEAM */
+Design and development: Diego Said Anaya Mancilla
+Site: https://diegosaid.com
+Role: Founder of Mundo Cognitivo
+Company: https://mundocognitivo.com
+Location: Puerto Vallarta, Jalisco, México
+
+/* SITE */
+Name: Nepohualtzintzin — Interactive Mayan Abacus
+URL: https://redcpp.github.io/nepohualtzintzin/
+Source: https://github.com/redcpp/nepohualtzintzin
+First built: 2017
+Last update: 2026/11/27
+Language: English, Spanish
+Standards: HTML5, CSS3, ES2015
+Components: Vue 2, Vuex 2, Tachyons CSS
+Build: Webpack 1, Babel 6
+Tests: Jest
+Fonts: Cinzel Decorative, Cinzel, Crimson Pro, DM Mono (Google Fonts)
+Hosting: GitHub Pages
+License: MIT
