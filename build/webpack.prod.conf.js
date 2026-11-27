@@ -46,6 +46,8 @@ var webpackConfig = merge(baseWebpackConfig, {
       inject: true,
       minify: {
         removeComments: true,
+        // keep the author credit comment in <head>
+        ignoreCustomComments: [/Designed and built by/],
         collapseWhitespace: true,
         removeAttributeQuotes: true
         // more options:

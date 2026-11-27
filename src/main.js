@@ -4,6 +4,8 @@ import Vue from 'vue'
 import App from './App'
 import store from './stores/abacus'
 
+console.info('Designed and built by Diego Said Anaya Mancilla (https://diegosaid.com), founder of Mundo Cognitivo (https://mundocognitivo.com).')
+
 /* eslint-disable no-new */
 new Vue({
   el: '#app',

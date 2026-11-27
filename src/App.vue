@@ -1,6 +1,9 @@
 <template>
   <div id="app">
     <hello></hello>
+    <footer class="colophon">
+      <p class="colophon__line"><span class="colophon__part">Made by <a href="https://diegosaid.com">Diego Said Anaya</a></span> <span class="colophon__part">· <a href="https://mundocognitivo.com">Mundo Cognitivo</a></span></p>
+    </footer>
     <onboarding-modal></onboarding-modal>
   </div>
 </template>
@@ -230,6 +233,30 @@ code, kbd, samp, pre,
   flex: 0 1 6rem;
   height: 1px;
   background: linear-gradient(to right, transparent, var(--ink-trace), transparent);
+}
+
+/* — Colophon (author credit) — */
+.colophon {
+  margin: 3rem auto 0;
+  padding-top: 1.25rem;
+  max-width: 560px;
+  border-top: 1px solid var(--ink-trace);
+}
+.colophon__line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--obsidiana-soft);
+}
+.colophon__part {
+  white-space: nowrap;
+}
+.colophon a {
+  font-style: normal;
+  font-family: var(--font-subhead);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
 }
 
 /* — Stagger fade-in on load (ceremonial, reverent) — */
